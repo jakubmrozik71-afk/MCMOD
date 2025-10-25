@@ -90,13 +90,17 @@ Output JAR: `build/libs/sculk-plague-mod-1.0.0.jar`
 
 ## Recent Changes
 - Initial project setup with Fabric mod structure
-- Implemented core infection spreading system
+- Implemented core infection spreading system with NBT persistence
 - Created all infected block variants
 - Added 4 infected mob types with custom AI
 - Implemented purification block system
 - Added cleansing potion mechanics
 - Set up particle effects for infection and cleansing
 - Configured Gradle build system successfully
+- **Fixed critical issues identified in code review:**
+  - Added `InfectionPersistentState` for NBT persistence - infection data now saves/loads with world
+  - Fixed block placement mixin to only trigger on player placements (prevents performance issues)
+  - Proper dimension tracking via world-specific persistent state (no cross-dimension interference)
 
 ## Next Phase Features
 - Enhanced mob behaviors (Sculk Creeper explosion spreading, Enderman teleport mechanics)

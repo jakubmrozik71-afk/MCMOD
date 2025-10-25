@@ -13,11 +13,9 @@ import net.minecraft.world.World;
 import java.util.*;
 
 public class InfectionManager {
-    private static final Map<ServerWorld, Map<BlockPos, Long>> scheduledInfections = new HashMap<>();
     private static final int SPREAD_RADIUS = 2;
     private static final long INFECTION_DELAY = 10;
     private static final long INFECTION_COOLDOWN = 20;
-    private static final Map<BlockPos, Long> lastInfectionTime = new HashMap<>();
 
     private static final Map<Block, Block> INFECTION_MAP = new HashMap<>();
 
@@ -39,15 +37,18 @@ public class InfectionManager {
     }
 
     public static void scheduleInfection(ServerWorld world, BlockPos pos) {
-        scheduledInfections.computeIfAbsent(world, k -> new HashMap<>())
-            .put(pos, world.getTime() + INFECTION_DELAY);
+        InfectionPersistentState state = InfectionPersistentState.get(world);
+        state.getScheduledInfections().put(pos, world.getTime() + INFECTION_DELAY);
+        state.markDirty();
     }
 
     public static void tick(World world) {
         if (!(world instanceof ServerWorld serverWorld)) return;
 
-        Map<BlockPos, Long> infections = scheduledInfections.get(serverWorld);
-        if (infections == null || infections.isEmpty()) return;
+        InfectionPersistentState state = InfectionPersistentState.get(serverWorld);
+        Map<BlockPos, Long> infections = state.getScheduledInfections();
+        
+        if (infections.isEmpty()) return;
 
         long currentTime = serverWorld.getTime();
         List<BlockPos> toRemove = new ArrayList<>();
@@ -59,7 +60,10 @@ public class InfectionManager {
             }
         }
 
-        toRemove.forEach(infections::remove);
+        if (!toRemove.isEmpty()) {
+            toRemove.forEach(infections::remove);
+            state.markDirty();
+        }
     }
 
     private static void performInfection(ServerWorld world, BlockPos center) {
@@ -67,6 +71,9 @@ public class InfectionManager {
             return;
         }
 
+        InfectionPersistentState state = InfectionPersistentState.get(world);
+        Map<BlockPos, Long> lastInfectionTime = state.getLastInfectionTime();
+        
         Long lastInfection = lastInfectionTime.get(center);
         if (lastInfection != null && world.getTime() - lastInfection < INFECTION_COOLDOWN) {
             return;
@@ -82,6 +89,7 @@ public class InfectionManager {
         }
 
         lastInfectionTime.put(center, world.getTime());
+        state.markDirty();
     }
 
     private static void infectBlock(ServerWorld world, BlockPos pos) {
