@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "sculkplague",
+  "version": "${version}",
+  "name": "Sculk Plague Mod",
+  "description": "Dynamic Sculk plague system spreading through player block placement",
+  "authors": [
+    "SculkPlague Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/sculkplague/mod",
+    "sources": "https://github.com/sculkplague/mod"
+  },
+  "license": "MIT",
+  "icon": "assets/sculkplague/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.sculkplague.SculkPlagueMod"
+    ]
+  },
+  "mixins": [
+    "sculkplague.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}
