@@ -1,0 +1,108 @@
+Write minecraft modification for fabric 1.20.1 MODIFICATION GOALS
+Dynamic Sculk plague system spreading through player block placement, with control and infection reversal mechanics.
+
+TECHNICAL SPECIFICATION
+
+ACTIVATION AND SPREAD SYSTEM
+// TRIGGER: Every new block placement by player
+// RANGE: 5x5 blocks around placed block (radius 2)
+// REACTION TIME: 0.5-1 second after block placement
+// NO LIMITATIONS: Infection spreads across all loaded chunks
+// MECHANICS:
+//   - Scan 5x5 area for blocks to infect
+//   - Convert found blocks to their Sculk variants
+//   - Continue chain infection from each new Sculk block
+//   - Infection works on ALL loaded chunks
+2. BLOCK CONVERSION SYSTEM
+java
+BLOCK -> SCULK VARIANT MAPPING:
+
+Stone → Sculk Stone (stone texture in Sculk colors)
+Dirt → Sculk Nylium (green-blue version)
+Sand → Sculk Sand (sculk-textured sand)
+Wood → Infested Wood (covered with Sculk veins)
+Grass → Sculk Grass
+Leaves → Sculk Leaves
+Water → Infested Water (greenish-glowing)
+MOB SYSTEM - TRANSFORMATION AND BEHAVIOR
+// PASSIVE → AGGRESSIVE (low vision range + LOCAL AGGRESSION):
+
+Cow → Infested Cow (attacks, vision range: 3 blocks)
+Sheep → Raging Sheep (attacks, range: 3 blocks)
+Chicken → Screeching Chicken (attacks, range: 2 blocks)
+Pig → Charging Boar (attacks, range: 4 blocks)
+// AGGRESSIVE → ENHANCED:
+
+Zombie → Sculk Zombie (+50% HP, +2 damage)
+Skeleton → Sculk Archer (+arrows with slowness effect)
+Creeper → Sculk Creeper (explosion spreads Sculk)
+Enderman → Sculk Walker (teleports Sculk blocks)
+// SPECIAL MOB BEHAVIORS:
+// FORMER PASSIVE: Cannot leave plague territory (movement block on other blocks)
+// FORMER AGGRESSIVE: Can freely move outside plague territory
+// VISION RANGE: 2-4 blocks for former passive mobs
+// AGGRESSION: Attack only when player is in vision range
+4. PLAGUE CONTROL SYSTEM
+4.1 CLEANSING BLOCKS
+j
+// PURIFICATION BLOCKS - reverse plague in 20x20 block area
+
+Purification Stone (stone with golden veins)
+Holy Beacon (block emitting cleansing light)
+Cleansing Altar (central block for cleansing rituals)
+// MECHANICS:
+// - Each purification block creates 20x20 protection zone
+// - Automatically reverses Sculk infection in its zone
+// - Blocks further spread in protection zone
+// - Effect stacks with multiple blocks
+4.2 CLEANSING POTIONS
+
+// CLEANSING POTION - temporarily cleanses area when splashed
+
+Range: 10x10 blocks from impact point
+Duration: 60 seconds
+Effects:
+Instant Sculk block cleansing in range
+Temporary infection protection
+Removes Sculk effects from mobs
+Neutralizes former passive mob aggression for duration
+SYSTEM PARAMETERS java // GENERAL:
+NO SPREAD LIMITATIONS - infects all loaded chunks
+COOLDOWN: 1 second between infections from same source
+WHITELIST: Some blocks immune (obsidian, bed, chest)
+// MOB MECHANICS:
+
+FORMER PASSIVE: AI block - cannot step on non-infected blocks
+FORMER AGGRESSIVE: Full movement freedom
+RESPAWN: Infected mobs respawn naturally on infected territory
+// CLEANSING SYSTEM:
+
+Purification Block: 20x20 block range
+Cleansing Potion: 10x10 blocks, 60 second duration
+Visual effects: Golden particles for cleansing
+VISUAL AND AUDIO EFFECTS
+// INFECTION EFFECTS:
+
+Particle: Green-blue particles during infection
+Sound: "scraping" and "whispering" during spread
+Animation: Smooth block transformation
+// CLEANSING EFFECTS:
+
+Particle: Golden/white particles during cleansing
+Sound: "harmonic bells" when purification blocks activate
+Animation: Gradual Sculk texture fading
+I need to clarify something important before proceeding: You've asked me to create a Minecraft Fabric mod, but this request includes setting up a Bolt Database (as noted in the system reminder).
+
+Minecraft mods don't typically use external databases like Bolt Database. They store data locally using:
+
+Minecraft's built-in NBT (Named Binary Tag) system
+World save files
+Local configuration files
+Should I proceed with creating the Fabric mod using standard Minecraft data storage (NBT/world data), or do you specifically need Bolt Database integration for some reason (like cross-server plague tracking)?
+
+I'll wait for your confirmation before creating the mod files, as this will be a substantial codebase that I want to implement correctly according to your actual needs.
+
+Clarify Mod Data Storage
+
+Version 1
+do it work full in minecraft save thinks in save data
